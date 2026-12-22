@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HyperKitten flyer template</title><link rel="icon" href="../assets/kitten.svg">
+<link rel="stylesheet" href="../tokens.css"><link rel="stylesheet" href="../components.css"><link rel="stylesheet" href="../marketing.css">
+<style>
+/* Letter, 8.5 × 11 in. Text stays .6in from the trim. No bleed is included. */
+@page{size:8.5in 11in;margin:0}
+body{background:var(--line)}
+.flyer{display:flex;flex-direction:column;width:8.5in;height:11in;margin:32px auto;background:var(--paper);print-color-adjust:exact;-webkit-print-color-adjust:exact}
+.top{flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:20px;padding:.55in var(--mk-print-margin) 32px}
+.top .mk-logo{width:2.4in}
+.top .mk-headline{font-size:var(--mk-print-headline)}
+.top .mk-headline+.mk-text{margin-top:16px;max-width:560px;font-size:var(--mk-print-lead)}
+.offer{display:grid;grid-template-columns:330px 1fr;align-items:center;gap:40px}
+.offer ul{margin:0;padding:0;list-style:none}
+.offer li{padding:14px 0;border-top:1px solid var(--line)}
+.offer .mk-heading{font-size:var(--mk-print-heading)}
+.offer .mk-text{margin-top:4px;font-size:var(--mk-print-body)}
+.contact{display:grid;grid-template-columns:1fr 1.3in;align-items:center;gap:32px;padding:32px var(--mk-print-margin) .5in;background:var(--footer);color:var(--on-footer)}
+.contact .mk-heading{font-size:44px}
+.contact p{margin-top:12px;font-size:var(--mk-print-lead)}
+.contact .mk-qr{font-size:var(--mk-print-small);color:var(--footer-muted)}
+@media print{body{background:none}.flyer{margin:0;break-inside:avoid}}
+</style></head>
+<body>
+<main class="flyer">
+<div class="top">
+<img class="mk-logo" src="../assets/wordmark-light.svg" width="1000" height="236" alt="HyperKitten">
+<div><h1 class="mk-headline">Websites &amp;<br>tech help for<br>nonprofits<em class="hk-stop">.</em></h1>
+<p class="mk-text">HyperKitten is a small nonprofit helping other nonprofits build better websites and solve everyday tech problems.</p></div>
+<div class="offer">
+<div class="hk-unit">
+  <div class="hk-console" role="img" aria-label="HyperKitten console with a resting kitten on its screen">
+    <i class="hk-screw"></i><i class="hk-screw"></i><i class="hk-screw"></i><i class="hk-screw"></i>
+    <div class="hk-display">
+      <div class="hk-readout"><span>HK–01</span><span>Ready</span></div>
+      <div class="hk-scene"><img src="../assets/kitten-resting.png" width="46" height="35" alt="Black pixel kitten resting in a meadow"></div>
+      <div class="hk-readout hk-readout--accent"><span>Kitten on standby</span></div>
+    </div>
+    <div class="hk-deck">
+      <span class="hk-key"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 4v16L5 12z"/></svg></span>
+      <span class="hk-key"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l12-8z"/></svg></span>
+      <div class="hk-speaker"></div>
+      <span class="hk-key hk-key--main"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 22 14h-6v7H8v-7H2z"/></svg></span>
+    </div>
+  </div>
+</div>
+<ul><li><h2 class="mk-heading">Websites</h2><p class="mk-text">New sites and redesigns your team can manage.</p></li><li><h2 class="mk-heading">Tech support</h2><p class="mk-text">Hands-on help when your tools stop working.</p></li><li><h2 class="mk-heading">Tech planning</h2><p class="mk-text">A clear path through software and technology decisions.</p></li></ul>
+</div></div>
+<section class="contact"><div><h2 class="mk-heading">Tell us what’s getting in the way.</h2>
+<p><span class="mk-fill">[Your web address]</span> &nbsp;or&nbsp; <span class="mk-fill">[Your email]</span></p></div>
+<div class="mk-qr">Place your QR code here</div></section>
+</main>
+</body></html>

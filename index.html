@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HyperKitten design system</title><link rel="icon" href="assets/kitten.svg">
+<script src="components.js"></script>
+<link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="components.css"><link rel="stylesheet" href="marketing.css">
+<style>
+/* Guide layout only. Brand styles live in tokens.css and components.css. */
+html{scroll-padding-top:var(--space-8)}
+.guide-hero{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:var(--column-gap);padding:var(--section-y) 0}
+.guide-hero .hk-lead{margin-top:28px}
+.guide{display:grid;grid-template-columns:184px minmax(0,1fr);gap:var(--column-gap);border-top:1px solid var(--line);padding-top:var(--space-12)}
+.toc{position:sticky;top:var(--space-8);align-self:start}
+.toc ul{margin:0;padding:0;list-style:none}
+.toc a{display:flex;align-items:center;min-height:36px;text-decoration:none}
+.toc a:hover{text-decoration:underline;text-underline-offset:5px}
+article>section{padding-bottom:var(--section-y)}
+article>section+section{border-top:1px solid var(--line);padding-top:var(--space-12)}
+article h2+p{margin-top:var(--space-4)}
+article h3{margin:var(--space-12) 0 var(--space-3)}
+article h3+p+p{margin-top:var(--space-3)}
+.rules{margin:var(--space-4) 0 0;padding-left:1.2em;max-width:var(--measure-copy);font-size:var(--type-copy);color:var(--secondary)}
+.rules li+li{margin-top:var(--space-2)}
+.demo{margin-top:var(--space-6)}
+.demo.line{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-6)}
+.src{margin-top:var(--space-5)}
+.src summary{width:fit-content;min-height:44px;display:list-item;padding:10px 0;cursor:pointer;font-weight:500}
+pre{margin:0;padding:var(--space-4);max-height:360px;overflow:auto;border-radius:var(--radius-button);background:var(--screen);color:var(--screen-text);font:14px/1.6 var(--font-mono)}
+code{font-family:var(--font-mono);font-size:14px}
+.scroll{margin-top:var(--space-6);overflow-x:auto}
+table{width:100%;min-width:520px;border-collapse:collapse;text-align:left}
+caption{text-align:left;padding-bottom:var(--space-3)}
+caption,thead th{font:500 var(--type-pixel)/1.3 var(--font-pixel);color:var(--rust)}
+th,td{padding:var(--space-3) var(--space-4) var(--space-3) 0;border-bottom:1px solid var(--line);vertical-align:top}
+tbody th{font-weight:400}
+.palettes{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--edge);border-radius:var(--radius-card);overflow:hidden;margin-top:var(--space-6)}
+.palette{padding:var(--card-pad);print-color-adjust:exact;-webkit-print-color-adjust:exact}
+.palette ul{margin:var(--space-4) 0 0;padding:0;list-style:none}
+.palette li{display:grid;grid-template-columns:48px minmax(0,1fr) auto;align-items:center;gap:var(--space-3);padding:var(--space-2) 0}
+.chip{display:block;width:48px;height:48px;border:1px solid var(--field-border);border-radius:var(--radius-button)}
+.chip-text>*{display:block}
+.chip-text b{font:500 16px/1.4 var(--font-action)}
+.chip-text span{font-size:14px;line-height:1.4;color:var(--secondary)}
+.logos{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-5);margin-top:var(--space-6)}
+.logos>div{display:grid;place-items:center;min-height:200px;padding:var(--space-8);border:1px solid var(--edge);border-radius:var(--radius-card)}
+.logos .hk-badge{max-width:220px}.logos .mark{width:108px;height:81px;image-rendering:pixelated}
+.face{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);align-items:baseline;gap:var(--space-2) var(--space-8);padding:var(--space-6) 0;border-bottom:1px solid var(--line)}
+.face .sample{font-size:clamp(32px,4vw,56px);line-height:1.1;overflow-wrap:anywhere}
+.scale{margin:var(--space-6) 0 0;padding:0;list-style:none}
+.scale li{padding:var(--space-4) 0;border-bottom:1px solid var(--line)}
+.scale code{display:block;margin-bottom:var(--space-2);color:var(--secondary);overflow-wrap:anywhere}
+.bars{margin:var(--space-6) 0 0;padding:0;list-style:none}
+.bars li{display:grid;grid-template-columns:96px 48px minmax(0,1fr);align-items:center;min-height:32px}
+.bars i{display:block;height:12px;background:var(--orange)}
+.boxes{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:var(--space-6);margin-top:var(--space-6)}
+.boxes i{display:block;height:88px;margin-bottom:var(--space-4);background:var(--surface);border:1px solid var(--edge)}
+.boxes b,.boxes span{display:block}.boxes b{font:500 16px/1.4 var(--font-action)}.boxes span{font-size:14px;color:var(--secondary)}
+.icons{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-8);margin-top:var(--space-6)}
+.icons .hk-card__icon{margin:0}.icons .hk-icon{width:28px;height:28px}
+.state>span{display:block;margin-bottom:var(--space-3);font-size:14px;color:var(--secondary)}
+.demo.line.states{align-items:flex-start}
+.demo.narrow{max-width:560px}
+.templates{display:grid;grid-template-columns:repeat(auto-fill,288px);gap:var(--space-10) var(--space-8);margin-top:var(--space-6)}
+.template{display:block;width:288px;text-decoration:none}
+.template .thumb{display:block;overflow:hidden;border:1px solid var(--edge);margin-bottom:var(--space-3)}
+.template iframe{display:block;border:0;transform-origin:0 0;pointer-events:none}
+.template b{display:block;font:500 18px/1.4 var(--font-action);text-decoration:underline;text-underline-offset:5px}
+.template .note{display:block;color:var(--secondary)}
+.poses{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-around;gap:var(--space-5);margin-top:var(--space-6);padding:var(--space-10) var(--space-5) var(--space-5);min-height:276px;border-radius:var(--radius-card)}
+.poses img{display:block;image-rendering:pixelated}
+@media(max-width:1099px){.guide{grid-template-columns:minmax(0,1fr)}.toc{position:static}.toc ul{display:flex;flex-wrap:wrap;gap:0 var(--space-5)}.toc a{min-height:44px}}
+@media(max-width:767px){.guide-hero,.palettes,.logos,.face{grid-template-columns:minmax(0,1fr)}}
+@media print{.toc,.src,.hk-switch{display:none}.guide,.guide-hero{display:block}.scroll{overflow:visible}table{min-width:0}thead{display:table-header-group}tr,li,.demo,.hk-card,.palette,.hk-console{break-inside:avoid}h2,h3,h4{break-after:avoid}}
+</style></head>
+<body>
+<div class="hk-wrap">
+<header class="hk-header"><a class="hk-header__home" href="#top" aria-label="HyperKitten design system"><span class="hk-logo"></span></a>
+<button class="hk-switch" type="button" role="switch" aria-label="Dark mode" aria-checked="false">
+  <span class="hk-switch__track"><span class="hk-switch__knob">
+    <svg class="hk-icon hk-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 14A9.4 9.4 0 0 1 10 3a9.3 9.3 0 1 0 11 11Z"/></svg>
+    <svg class="hk-icon hk-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg>
+  </span></span>
+</button></header>
+<main id="top">
+<div class="guide-hero"><div><h1 class="hk-h1 hk-h1--hero">HyperKitten design system<em class="hk-stop">.</em></h1>
+<p class="hk-lead">The colors, type, components and habits behind HyperKitten, ready for your website, flyers, posts, slides and emails.</p></div>
+<div class="hk-unit">
+  <div class="hk-console" role="group" aria-label="Example console">
+    <i class="hk-screw"></i><i class="hk-screw"></i><i class="hk-screw"></i><i class="hk-screw"></i>
+    <div class="hk-display">
+      <div class="hk-readout"><span>HK–01</span><span>Ready</span></div>
+      <div class="hk-scene"><img src="assets/kitten-resting.png" width="46" height="35" alt="Black pixel kitten resting in a meadow"></div>
+      <div class="hk-readout hk-readout--accent"><span>Kitten on standby</span></div>
+    </div>
+    <div class="hk-deck">
+      <button class="hk-key" type="button" aria-label="Move left"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 4v16L5 12z"/></svg></button>
+      <button class="hk-key" type="button" aria-label="Move right"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l12-8z"/></svg></button>
+      <div class="hk-speaker"></div>
+      <button class="hk-key hk-key--main" type="button" aria-label="Jump"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 22 14h-6v7H8v-7H2z"/></svg></button>
+    </div>
+  </div>
+</div></div>
+<div class="guide">
+<nav class="toc" aria-label="Contents"><ul><li><a href="#brand">Brand</a></li><li><a href="#color">Color</a></li><li><a href="#type">Type</a></li><li><a href="#space">Space and corners</a></li><li><a href="#depth">Depth and motion</a></li><li><a href="#icons">Icons and artwork</a></li><li><a href="#components">Components</a></li><li><a href="#patterns">Patterns</a></li><li><a href="#marketing">Marketing</a></li><li><a href="#accessibility">Accessibility</a></li><li><a href="#using">Using the system</a></li></ul></nav>
+<article>
+
+<section id="brand"><h2 class="hk-h2">Brand</h2>
+<p class="hk-copy">HyperKitten is a small nonprofit helping other nonprofits build better websites and solve everyday tech problems. Its readers are staff and volunteers, and many of them aren’t technical. The design should feel like a friendly, well-made gadget: solid, warm and easy to figure out.</p>
+<h3 class="hk-h3">Principles</h3>
+<ul class="rules"><li><b>Make it feel pressable.</b> Things you can click stand up from the page and go down when pressed. Things you can’t click stay flat.</li>
+<li><b>Save the orange.</b> A little on each screen is enough: the period, an icon spark, a hovered button.</li>
+<li><b>Put the play in the details.</b> The kitten, the pixels and the console bring the fun. Instructions, forms and navigation stay plain.</li></ul>
+<h3 class="hk-h3">Logo</h3>
+<p class="hk-copy">Use the wordmark in headers and footers, and on most marketing pieces. The badge suits larger, friendlier spots such as the About page. The kitten’s face is for browser tabs and other tiny spaces.</p>
+<div class="logos"><div data-theme="light"><span class="hk-logo" role="img" aria-label="HyperKitten wordmark for light backgrounds"></span></div><div data-theme="dark"><span class="hk-logo" role="img" aria-label="HyperKitten wordmark for dark backgrounds"></span></div>
+<div><img class="hk-badge" src="assets/badge.jpg" width="1024" height="1024" alt="Round HyperKitten badge with a black kitten in glasses, a heart mug and a laptop"></div><div data-theme="light"><img class="mark" src="assets/kitten.svg" width="36" height="27" alt="Pixel kitten face"></div></div>
+<ul class="rules"><li>Keep the wordmark at least 144px wide, with clear space around it equal to the height of its heart.</li><li>Use the version made for your background. The dark version turns the letters cream.</li><li>Always crop the badge to its circle. Its file has a square cream background.</li><li>Don’t recolor, stretch, outline or retype the logo.</li></ul>
+<h3 class="hk-h3">Voice</h3>
+<p class="hk-copy">Warm, plain and specific. Name the real problem and say what happens next.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Voice examples"><table><caption>Voice examples</caption><thead><tr><th scope="col">Write</th><th scope="col">Instead of</th></tr></thead><tbody><tr><th scope="row">Bring us the broken signup form, confusing email setup, or stubborn website issue.</th><td>We provide end-to-end IT support solutions.</td></tr><tr><th scope="row">We’ll work through it with you and explain how to handle it next time.</th><td>Our experts will resolve your ticket.</td></tr><tr><th scope="row">There are no documents available for download yet.</th><td>Error: no results found.</td></tr><tr><th scope="row">Get in touch</th><td>Submit inquiry</td></tr></tbody></table></div>
+<ul class="rules"><li>Write “HyperKitten” as one word with a capital K.</li><li>Use sentence case for headings and buttons.</li><li>Say “we” and “you”. Explain any technical term, or leave it out.</li></ul>
+</section>
+
+<section id="color"><h2 class="hk-h2">Color</h2>
+<p class="hk-copy">There are two themes, warm paper and warm graphite. Colors are named for their job, so one name works in both. Neither theme uses pure black or white for its background.</p>
+<div class="palettes"><div class="palette" data-theme="light"><h4 class="hk-h3">Warm paper</h4><ul><li><span class="chip" style="background:var(--paper)"></span><span class="chip-text"><b>--paper</b><span>Page background</span></span><code>#f8f4eb</code></li><li><span class="chip" style="background:var(--surface)"></span><span class="chip-text"><b>--surface</b><span>Cards, menus, raised buttons</span></span><code>#fffaf1</code></li><li><span class="chip" style="background:var(--tint)"></span><span class="chip-text"><b>--tint</b><span>Number tags, menu hover</span></span><code>#f5e9d8</code></li><li><span class="chip" style="background:var(--ink)"></span><span class="chip-text"><b>--ink</b><span>Headings and main text</span></span><code>#28221e</code></li><li><span class="chip" style="background:var(--secondary)"></span><span class="chip-text"><b>--secondary</b><span>Lead and body copy</span></span><code>#51483f</code></li><li><span class="chip" style="background:var(--rust)"></span><span class="chip-text"><b>--rust</b><span>Small accent text and numbers</span></span><code>#98401c</code></li><li><span class="chip" style="background:var(--orange)"></span><span class="chip-text"><b>--orange</b><span>The period, icon sparks, button hover</span></span><code>#fa6128</code></li><li><span class="chip" style="background:var(--line)"></span><span class="chip-text"><b>--line</b><span>Dividers</span></span><code>#cfc6b7</code></li><li><span class="chip" style="background:var(--edge)"></span><span class="chip-text"><b>--edge</b><span>Card borders and bottom edges</span></span><code>#c8baaa</code></li><li><span class="chip" style="background:var(--field-border)"></span><span class="chip-text"><b>--field-border</b><span>Form field borders</span></span><code>#938777</code></li><li><span class="chip" style="background:var(--focus)"></span><span class="chip-text"><b>--focus</b><span>Focus ring</span></span><code>#075bc0</code></li></ul></div><div class="palette" data-theme="dark"><h4 class="hk-h3">Warm graphite</h4><ul><li><span class="chip" style="background:var(--paper)"></span><span class="chip-text"><b>--paper</b><span>Page background</span></span><code>#1c1a19</code></li><li><span class="chip" style="background:var(--surface)"></span><span class="chip-text"><b>--surface</b><span>Cards, menus, raised buttons</span></span><code>#2b2826</code></li><li><span class="chip" style="background:var(--tint)"></span><span class="chip-text"><b>--tint</b><span>Number tags, menu hover</span></span><code>#443029</code></li><li><span class="chip" style="background:var(--ink)"></span><span class="chip-text"><b>--ink</b><span>Headings and main text</span></span><code>#faf2e4</code></li><li><span class="chip" style="background:var(--secondary)"></span><span class="chip-text"><b>--secondary</b><span>Lead and body copy</span></span><code>#d4cbc0</code></li><li><span class="chip" style="background:var(--rust)"></span><span class="chip-text"><b>--rust</b><span>Small accent text and numbers</span></span><code>#ffa378</code></li><li><span class="chip" style="background:var(--orange)"></span><span class="chip-text"><b>--orange</b><span>The period, icon sparks, button hover</span></span><code>#ff824c</code></li><li><span class="chip" style="background:var(--line)"></span><span class="chip-text"><b>--line</b><span>Dividers</span></span><code>#49433e</code></li><li><span class="chip" style="background:var(--edge)"></span><span class="chip-text"><b>--edge</b><span>Card borders and bottom edges</span></span><code>#524b46</code></li><li><span class="chip" style="background:var(--field-border)"></span><span class="chip-text"><b>--field-border</b><span>Form field borders</span></span><code>#877c70</code></li><li><span class="chip" style="background:var(--focus)"></span><span class="chip-text"><b>--focus</b><span>Focus ring</span></span><code>#ffb487</code></li></ul></div></div>
+<h3 class="hk-h3">Orange has limits</h3>
+<p class="hk-copy">On warm paper, orange text is too faint to read comfortably at 2.8:1. Keep it for decoration, and use rust for small accent text. On an orange background, use dark text rather than white.</p>
+<h3 class="hk-h3">Proposed: error and success</h3>
+<p class="hk-copy">The site doesn’t have these colors yet, and a working contact form will need them. These are suggestions to review. Always pair them with an icon and words.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Proposed status colors"><table><caption>Proposed status colors</caption><thead><tr><th scope="col">Name</th><th scope="col">Light</th><th scope="col">Dark</th></tr></thead><tbody><tr><th scope="row">--error</th><td><code>#b00020</code></td><td><code>#ffb4ab</code></td></tr><tr><th scope="row">--success</th><td><code>#2b6a3f</code></td><td><code>#9ddeae</code></td></tr></tbody></table></div>
+</section>
+
+<section id="type"><h2 class="hk-h2">Type</h2>
+<p class="hk-copy">There are four typefaces, and each has one job. If you aren’t sure which to use, choose IBM Plex Sans.</p>
+<div class="demo">
+<div class="face"><p class="sample" style="font-family:var(--font-heading)">Websites &amp; tech help</p><p><b>Jersey 25</b><br>Headings and accordion titles. Never for paragraphs.</p></div>
+<div class="face"><p class="sample" style="font-family:var(--font-body)">We’ll work through it with you</p><p><b>IBM Plex Sans</b><br>Body copy, leads, navigation and forms.</p></div>
+<div class="face"><p class="sample" style="font-family:var(--font-action);font-weight:500">Get in touch</p><p><b>Space Grotesk</b><br>Main buttons and footer links.</p></div>
+<div class="face"><p class="sample" style="font-family:var(--font-pixel);font-weight:500">01 / Astronomy</p><p><b>Pixelify Sans</b><br>Numbers, categories and the console. A few words at a time.</p></div>
+</div>
+<h3 class="hk-h3">Sizes</h3><p class="hk-copy">Large sizes shrink smoothly with the screen. Each sample below is live.</p>
+<ul class="scale">
+<li><code>--type-hero, 48 to 94px</code><p class="hk-h1 hk-h1--hero">Homepage title<em class="hk-stop">.</em></p></li>
+<li><code>--type-page, 36 to 96px</code><p class="hk-h1">Page title<em class="hk-stop">.</em></p></li>
+<li><code>--type-h2, 32 to 56px</code><p class="hk-h2">Section heading</p></li>
+<li><code>--type-h3, 24 to 36px</code><p class="hk-h3">Card heading</p></li>
+<li><code>--type-lead, 18 to 24px</code><p class="hk-lead">A lead paragraph opens the page in one or two sentences.</p></li>
+<li><code>--type-copy, 18px</code><p class="hk-copy">Body copy explains the details. Lines stay under about 60 characters wide.</p></li>
+<li><code>--type-base, 16px</code><p>Navigation, form labels and notes.</p></li>
+<li><code>--type-pixel, 18px</code><p class="hk-pixel">02 / Parish life</p></li>
+</ul></section>
+
+<section id="space"><h2 class="hk-h2">Space and corners</h2>
+<p class="hk-copy">Spacing goes up in steps of four. Use small steps inside a component and large ones between sections.</p>
+<ul class="bars"><li><code>--space-1</code><span>4</span><i style="width:var(--space-1)"></i></li><li><code>--space-2</code><span>8</span><i style="width:var(--space-2)"></i></li><li><code>--space-3</code><span>12</span><i style="width:var(--space-3)"></i></li><li><code>--space-4</code><span>16</span><i style="width:var(--space-4)"></i></li><li><code>--space-5</code><span>20</span><i style="width:var(--space-5)"></i></li><li><code>--space-6</code><span>24</span><i style="width:var(--space-6)"></i></li><li><code>--space-8</code><span>32</span><i style="width:var(--space-8)"></i></li><li><code>--space-9</code><span>36</span><i style="width:var(--space-9)"></i></li><li><code>--space-10</code><span>40</span><i style="width:var(--space-10)"></i></li><li><code>--space-12</code><span>48</span><i style="width:var(--space-12)"></i></li><li><code>--space-16</code><span>64</span><i style="width:var(--space-16)"></i></li><li><code>--space-24</code><span>96</span><i style="width:var(--space-24)"></i></li></ul>
+<p class="hk-copy" style="margin-top:var(--space-6)">Three more values adjust to the screen: <code>--section-y</code> between sections, <code>--card-pad</code> inside cards and <code>--column-gap</code> between columns. Page content is 89% of the window, up to 1440px.</p>
+<h3 class="hk-h3">Corners</h3>
+<div class="boxes"><div><i style="border-radius:var(--radius-tag)"></i><b>4px</b><span>Tags and fields</span></div><div><i style="border-radius:var(--radius-button)"></i><b>6px</b><span>Main buttons</span></div><div><i style="border-radius:var(--radius-raised)"></i><b>7px</b><span>Raised buttons</span></div><div><i style="border-radius:var(--radius-menu)"></i><b>10px</b><span>Dropdowns</span></div><div><i style="border-radius:var(--radius-card)"></i><b>12px</b><span>Cards</span></div><div><i style="border-radius:var(--radius-switch)"></i><b>20px</b><span>Theme switch</span></div></div>
+</section>
+
+<section id="depth"><h2 class="hk-h2">Depth and motion</h2>
+<p class="hk-copy">Depth is a big part of how HyperKitten looks. Every raised piece has a lit top, a solid bottom edge and a soft shadow, as if the light came from above.</p>
+<div class="boxes"><div><i style="border-radius:12px;box-shadow:var(--lift);background:var(--surface)"></i><b>Raised</b><span>Cards, menus, light buttons</span></div><div><i style="border-radius:12px;box-shadow:var(--action-depth);background:var(--action)"></i><b>Main button</b><span>One main action</span></div><div><i style="border-radius:12px;box-shadow:var(--pressed);background:var(--surface)"></i><b>Pressed</b><span>Any raised piece while held</span></div><div><i style="border-radius:12px;box-shadow:var(--well);background:var(--field)"></i><b>Sunken</b><span>Form fields</span></div></div>
+<ul class="rules" style="margin-top:var(--space-8)"><li>Cards rise 3px when hovered. Buttons and cards drop 3px when pressed.</li><li>Movement takes 180ms and slows at the end.</li><li>For people who ask for less motion, nothing moves. Color and shadow still show the change.</li><li>Don’t raise something that can’t be clicked, including anything printed. The console is the one exception.</li></ul>
+</section>
+
+<section id="icons"><h2 class="hk-h2">Icons and artwork</h2>
+<p class="hk-copy">Service icons are line drawings with square corners and a single orange spark. They’re drawn on a 64px grid with a 3px line.</p>
+<div class="icons"><svg class="hk-card__icon" viewBox="0 0 64 64" aria-hidden="true"><path d="M5 9H59V53H5Z M5 20H59 M12 15H15 M19 15H22 M26 15H29"/><path class="hk-spark hk-spark--solid" d="M23 29V47L28 42L33 50L37 48L32 40H40Z"/></svg><svg class="hk-card__icon" viewBox="0 0 64 64" aria-hidden="true"><path d="M7 8H57V45H7Z M24 56H40 M32 45V56 M16 19L24 26L16 33 M30 33H43"/><path class="hk-spark" d="M46 33H50"/></svg><svg class="hk-card__icon" viewBox="0 0 64 64" aria-hidden="true"><path d="M6 6H26V22H6Z M38 42H58V58H38Z M16 22V50H38 M26 14H48V28"/><path class="hk-spark" d="M40 25L48 33L56 25"/></svg></div>
+<p class="hk-copy" style="margin-top:var(--space-8)">Small interface icons have rounded ends, use a 24px grid with a 1.8px line, and take the color of the text beside them.</p>
+<div class="icons"><svg class="hk-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20 20 4M5 4h15v15"/></svg><svg class="hk-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="m5 8 5 5 5-5"/></svg><svg class="hk-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21 3 12C-2 5 7 0 12 6 17 0 26 5 21 12Z"/></svg><svg class="hk-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg><svg class="hk-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 22v-9h3l.6-4H14V7q0-2 2-2h2V2h-3q-5 0-5 5v2H7v4h3v9Z"/></svg><svg class="hk-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="6"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.5" cy="6.5" r=".6"/></svg><svg class="hk-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg><svg class="hk-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 14A9.4 9.4 0 0 1 10 3a9.3 9.3 0 1 0 11 11Z"/></svg></div>
+<ul class="rules"><li>Pixel art belongs to the kitten and her world. Don’t use it for interface icons.</li><li>Scale pixel art without smoothing so its edges stay crisp.</li><li>Show client work with real screenshots, uncropped. Don’t use emoji as icons.</li></ul>
+</section>
+
+<section id="components"><h2 class="hk-h2">Components</h2>
+<p class="hk-copy">Every example is live, so you can hover, press and tab through it. Open “Show markup” to copy one.</p>
+<h3 class="hk-h3" id="buttons">Main button</h3><p class="hk-copy">For the one thing you most want someone to do. Use one per section, with a short label that starts with a verb.</p>
+<div class="demo ">
+<a class="hk-button" href="#buttons">Get in touch <svg class="hk-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20 20 4M5 4h15v15"/></svg></a>
+</div>
+<details class="src"><summary>Show markup</summary><pre tabindex="0"><code>&lt;a class="hk-button" href="#buttons"&gt;Get in touch &lt;svg class="hk-icon" viewBox="0 0 24 24" aria-hidden="true"&gt;&lt;path d="M4 20 20 4M5 4h15v15"/&gt;&lt;/svg&gt;&lt;/a&gt;</code></pre></details>
+<div class="demo line states"><div class="state"><span>Default</span><button type="button" class="hk-button ">Get in touch</button></div><div class="state"><span>Hover</span><button type="button" class="hk-button is-hover">Get in touch</button></div><div class="state"><span>Pressed</span><button type="button" class="hk-button is-pressed">Get in touch</button></div><div class="state"><span>Focus</span><button type="button" class="hk-button is-focus">Get in touch</button></div></div>
+<h3 class="hk-h3" id="raised">Raised button</h3><p class="hk-copy">For actions that need to be easy to find without competing with the main button, such as Donate and Menu.</p>
+<div class="demo ">
+<a class="hk-raised" href="#raised"><svg class="hk-icon hk-heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21 3 12C-2 5 7 0 12 6 17 0 26 5 21 12Z"/></svg> Donate</a>
+</div>
+<details class="src"><summary>Show markup</summary><pre tabindex="0"><code>&lt;a class="hk-raised" href="#raised"&gt;&lt;svg class="hk-icon hk-heart" viewBox="0 0 24 24" aria-hidden="true"&gt;&lt;path d="M12 21 3 12C-2 5 7 0 12 6 17 0 26 5 21 12Z"/&gt;&lt;/svg&gt; Donate&lt;/a&gt;</code></pre></details>
+<div class="demo line states"><div class="state"><span>Default</span><button type="button" class="hk-raised ">Donate</button></div><div class="state"><span>Hover</span><button type="button" class="hk-raised is-hover">Donate</button></div><div class="state"><span>Pressed</span><button type="button" class="hk-raised is-pressed">Donate</button></div><div class="state"><span>Focus</span><button type="button" class="hk-raised is-focus">Donate</button></div></div>
+<h3 class="hk-h3" id="links">Link</h3><p class="hk-copy">Always underlined. The arrow marks a link that leads to another page.</p>
+<div class="demo ">
+<a class="hk-link" href="#links">All services <svg class="hk-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20 20 4M5 4h15v15"/></svg></a>
+</div>
+<details class="src"><summary>Show markup</summary><pre tabindex="0"><code>&lt;a class="hk-link" href="#links"&gt;All services &lt;svg class="hk-icon" viewBox="0 0 24 24" aria-hidden="true"&gt;&lt;path d="M4 20 20 4M5 4h15v15"/&gt;&lt;/svg&gt;&lt;/a&gt;</code></pre></details>
+<h3 class="hk-h3" id="navigation">Header and navigation</h3><p class="hk-copy">The current page is underlined, and Donate is always last. On screens up to 900px wide, the links fold into a Menu button. The dropdown opens with a click or the down arrow and closes with Escape.</p>
+<div class="demo ">
+<header class="hk-header">
+  <a class="hk-header__home" href="#navigation" aria-label="HyperKitten home"><span class="hk-logo"></span></a>
+  <button class="hk-raised hk-menu-toggle" type="button" aria-controls="demo-nav" aria-expanded="false">Menu +</button>
+  <nav class="hk-nav" id="demo-nav" aria-label="Example">
+    <div class="hk-menu">
+      <button type="button" aria-expanded="false" aria-controls="demo-about">About <svg class="hk-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="m5 8 5 5 5-5"/></svg></button>
+      <div class="hk-menu__list" id="demo-about" hidden>
+        <a href="#navigation">About HyperKitten</a>
+        <a href="#navigation">Documents</a>
+        <a href="#navigation">How it Works</a>
+      </div>
+    </div>
+    <a href="#navigation" aria-current="page">What We Do</a>
+    <a href="#navigation">What We’ve Done</a>
+    <a href="#navigation">Contact Us</a>
+    <a class="hk-raised" href="#navigation"><svg class="hk-icon hk-heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21 3 12C-2 5 7 0 12 6 17 0 26 5 21 12Z"/></svg> Donate</a>
+  </nav>
+</header>
+</div>
+<details class="src"><summary>Show markup</summary><pre tabindex="0"><code>&lt;header class="hk-header"&gt;
+  &lt;a class="hk-header__home" href="#navigation" aria-label="HyperKitten home"&gt;&lt;span class="hk-logo"&gt;&lt;/span&gt;&lt;/a&gt;
+  &lt;button class="hk-raised hk-menu-toggle" type="button" aria-controls="demo-nav" aria-expanded="false"&gt;Menu +&lt;/button&gt;
+  &lt;nav class="hk-nav" id="demo-nav" aria-label="Example"&gt;
+    &lt;div class="hk-menu"&gt;
+      &lt;button type="button" aria-expanded="false" aria-controls="demo-about"&gt;About &lt;svg class="hk-icon" viewBox="0 0 20 20" aria-hidden="true"&gt;&lt;path d="m5 8 5 5 5-5"/&gt;&lt;/svg&gt;&lt;/button&gt;
+      &lt;div class="hk-menu__list" id="demo-about" hidden&gt;
+        &lt;a href="#navigation"&gt;About HyperKitten&lt;/a&gt;
+        &lt;a href="#navigation"&gt;Documents&lt;/a&gt;
+        &lt;a href="#navigation"&gt;How it Works&lt;/a&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;a href="#navigation" aria-current="page"&gt;What We Do&lt;/a&gt;
+    &lt;a href="#navigation"&gt;What We’ve Done&lt;/a&gt;
+    &lt;a href="#navigation"&gt;Contact Us&lt;/a&gt;
+    &lt;a class="hk-raised" href="#navigation"&gt;&lt;svg class="hk-icon hk-heart" viewBox="0 0 24 24" aria-hidden="true"&gt;&lt;path d="M12 21 3 12C-2 5 7 0 12 6 17 0 26 5 21 12Z"/&gt;&lt;/svg&gt; Donate&lt;/a&gt;
+  &lt;/nav&gt;
+&lt;/header&gt;</code></pre></details>
+<h3 class="hk-h3" id="switch">Theme switch</h3><p class="hk-copy">Follows the visitor’s system setting at first, then remembers their choice. This one controls the whole guide.</p>
+<div class="demo ">
+<button class="hk-switch" type="button" role="switch" aria-label="Dark mode" aria-checked="false">
+  <span class="hk-switch__track"><span class="hk-switch__knob">
+    <svg class="hk-icon hk-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 14A9.4 9.4 0 0 1 10 3a9.3 9.3 0 1 0 11 11Z"/></svg>
+    <svg class="hk-icon hk-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg>
+  </span></span>
+</button>
+</div>
+<details class="src"><summary>Show markup</summary><pre tabindex="0"><code>&lt;button class="hk-switch" type="button" role="switch" aria-label="Dark mode" aria-checked="false"&gt;
+  &lt;span class="hk-switch__track"&gt;&lt;span class="hk-switch__knob"&gt;
+    &lt;svg class="hk-icon hk-moon" viewBox="0 0 24 24" aria-hidden="true"&gt;&lt;path d="M21 14A9.4 9.4 0 0 1 10 3a9.3 9.3 0 1 0 11 11Z"/&gt;&lt;/svg&gt;
+    &lt;svg class="hk-icon hk-sun" viewBox="0 0 24 24" aria-hidden="true"&gt;&lt;circle cx="12" cy="12" r="4"/&gt;&lt;path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/&gt;&lt;/svg&gt;
+  &lt;/span&gt;&lt;/span&gt;
+&lt;/button&gt;</code></pre></details>
+<h3 class="hk-h3" id="service-cards">Service cards</h3><p class="hk-copy">The whole card is one link. Numbers are added automatically in order.</p>
+<div class="demo ">
+<div class="hk-cards">
+  <a class="hk-card" href="#service-cards">
+    <svg class="hk-card__icon" viewBox="0 0 64 64" aria-hidden="true"><path d="M5 9H59V53H5Z M5 20H59 M12 15H15 M19 15H22 M26 15H29"/><path class="hk-spark hk-spark--solid" d="M23 29V47L28 42L33 50L37 48L32 40H40Z"/></svg>
+    <h4 class="hk-h3">Websites</h4>
+    <p class="hk-copy">New sites and redesigns your team can manage.</p>
+  </a>
+  <a class="hk-card" href="#service-cards">
+    <svg class="hk-card__icon" viewBox="0 0 64 64" aria-hidden="true"><path d="M7 8H57V45H7Z M24 56H40 M32 45V56 M16 19L24 26L16 33 M30 33H43"/><path class="hk-spark" d="M46 33H50"/></svg>
+    <h4 class="hk-h3">Tech support</h4>
+    <p class="hk-copy">Hands-on help when your tools stop working.</p>
+  </a>
+  <a class="hk-card" href="#service-cards">
+    <svg class="hk-card__icon" viewBox="0 0 64 64" aria-hidden="true"><path d="M6 6H26V22H6Z M38 42H58V58H38Z M16 22V50H38 M26 14H48V28"/><path class="hk-spark" d="M40 25L48 33L56 25"/></svg>
+    <h4 class="hk-h3">Tech planning</h4>
+    <p class="hk-copy">A clear path through software and technology decisions.</p>
+  </a>
+</div>
+</div>
+<details class="src"><summary>Show markup</summary><pre tabindex="0"><code>&lt;div class="hk-cards"&gt;
+  &lt;a class="hk-card" href="#service-cards"&gt;
+    &lt;svg class="hk-card__icon" viewBox="0 0 64 64" aria-hidden="true"&gt;&lt;path d="M5 9H59V53H5Z M5 20H59 M12 15H15 M19 15H22 M26 15H29"/&gt;&lt;path class="hk-spark hk-spark--solid" d="M23 29V47L28 42L33 50L37 48L32 40H40Z"/&gt;&lt;/svg&gt;
+    &lt;h4 class="hk-h3"&gt;Websites&lt;/h4&gt;
+    &lt;p class="hk-copy"&gt;New sites and redesigns your team can manage.&lt;/p&gt;
+  &lt;/a&gt;
+  &lt;a class="hk-card" href="#service-cards"&gt;
+    &lt;svg class="hk-card__icon" viewBox="0 0 64 64" aria-hidden="true"&gt;&lt;path d="M7 8H57V45H7Z M24 56H40 M32 45V56 M16 19L24 26L16 33 M30 33H43"/&gt;&lt;path class="hk-spark" d="M46 33H50"/&gt;&lt;/svg&gt;
+    &lt;h4 class="hk-h3"&gt;Tech support&lt;/h4&gt;
+    &lt;p class="hk-copy"&gt;Hands-on help when your tools stop working.&lt;/p&gt;
+  &lt;/a&gt;
+  &lt;a class="hk-card" href="#service-cards"&gt;
+    &lt;svg class="hk-card__icon" viewBox="0 0 64 64" aria-hidden="true"&gt;&lt;path d="M6 6H26V22H6Z M38 42H58V58H38Z M16 22V50H38 M26 14H48V28"/&gt;&lt;path class="hk-spark" d="M40 25L48 33L56 25"/&gt;&lt;/svg&gt;
+    &lt;h4 class="hk-h3"&gt;Tech planning&lt;/h4&gt;
+    &lt;p class="hk-copy"&gt;A clear path through software and technology decisions.&lt;/p&gt;
+  &lt;/a&gt;
+&lt;/div&gt;</code></pre></details>
+<h3 class="hk-h3" id="project-cards">Project cards</h3><p class="hk-copy">Lead with a real screenshot, then the category, name and one sentence about what visitors can do there.</p>
+<div class="demo narrow">
+<div class="hk-projects">
+  <a class="hk-project" href="https://stellarvistaobservatory.org/" target="_blank" rel="noopener noreferrer" aria-label="Visit Stellar Vista Observatory website (opens in a new tab)">
+    <img class="hk-project__image" src="assets/example-project.jpg" width="1200" height="824" alt="">
+    <div class="hk-project__body">
+      <span class="hk-pixel">01 / Astronomy</span>
+      <h4 class="hk-h2">Stellar Vista Observatory</h4>
+      <p class="hk-copy">Visitors can slide from daylight to nightfall over the observatory design, find a public star party, or support construction.</p>
+      <span class="hk-link">Visit website <svg class="hk-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20 20 4M5 4h15v15"/></svg></span>
+    </div>
+  </a>
+</div>
+</div>
+<details class="src"><summary>Show markup</summary><pre tabindex="0"><code>&lt;div class="hk-projects"&gt;
+  &lt;a class="hk-project" href="https://stellarvistaobservatory.org/" target="_blank" rel="noopener noreferrer" aria-label="Visit Stellar Vista Observatory website (opens in a new tab)"&gt;
+    &lt;img class="hk-project__image" src="assets/example-project.jpg" width="1200" height="824" alt=""&gt;
+    &lt;div class="hk-project__body"&gt;
+      &lt;span class="hk-pixel"&gt;01 / Astronomy&lt;/span&gt;
+      &lt;h4 class="hk-h2"&gt;Stellar Vista Observatory&lt;/h4&gt;
+      &lt;p class="hk-copy"&gt;Visitors can slide from daylight to nightfall over the observatory design, find a public star party, or support construction.&lt;/p&gt;
+      &lt;span class="hk-link"&gt;Visit website &lt;svg class="hk-icon" viewBox="0 0 24 24" aria-hidden="true"&gt;&lt;path d="M4 20 20 4M5 4h15v15"/&gt;&lt;/svg&gt;&lt;/span&gt;
+    &lt;/div&gt;
+  &lt;/a&gt;
+&lt;/div&gt;</code></pre></details>
+<h3 class="hk-h3" id="accordion">Accordion</h3><p class="hk-copy">For a short list where people will want one or two answers. Open the first item to show how it works.</p>
+<div class="demo ">
+<details class="hk-accordion" open>
+  <summary>Websites</summary>
+  <p class="hk-copy">We design and build websites that help people find your programs, volunteer, and give. We also help your staff learn to make updates on their own.</p>
+</details>
+<details class="hk-accordion">
+  <summary>Tech support</summary>
+  <p class="hk-copy">Bring us the broken signup form, confusing email setup, or stubborn website issue. We’ll work through it with you and explain how to handle it next time.</p>
+</details>
+</div>
+<details class="src"><summary>Show markup</summary><pre tabindex="0"><code>&lt;details class="hk-accordion" open&gt;
+  &lt;summary&gt;Websites&lt;/summary&gt;
+  &lt;p class="hk-copy"&gt;We design and build websites that help people find your programs, volunteer, and give. We also help your staff learn to make updates on their own.&lt;/p&gt;
+&lt;/details&gt;
+&lt;details class="hk-accordion"&gt;
+  &lt;summary&gt;Tech support&lt;/summary&gt;
+  &lt;p class="hk-copy"&gt;Bring us the broken signup form, confusing email setup, or stubborn website issue. We’ll work through it with you and explain how to handle it next time.&lt;/p&gt;
+&lt;/details&gt;</code></pre></details>
+<h3 class="hk-h3" id="steps">Numbered steps</h3><p class="hk-copy">Only for things that happen in order. Start each heading with a verb.</p>
+<div class="demo ">
+<ol class="hk-steps">
+  <li><h4 class="hk-h3">Tell us what’s getting in the way</h4><p class="hk-copy">Share what you’re trying to do, who needs to do it, and where things get stuck.</p></li>
+  <li><h4 class="hk-h3">Choose a first step together</h4><p class="hk-copy">We’ll look at your existing tools, timeline, and budget.</p></li>
+  <li><h4 class="hk-h3">Try it with your team</h4><p class="hk-copy">We’ll walk through the change using a real task.</p></li>
+</ol>
+</div>
+<details class="src"><summary>Show markup</summary><pre tabindex="0"><code>&lt;ol class="hk-steps"&gt;
+  &lt;li&gt;&lt;h4 class="hk-h3"&gt;Tell us what’s getting in the way&lt;/h4&gt;&lt;p class="hk-copy"&gt;Share what you’re trying to do, who needs to do it, and where things get stuck.&lt;/p&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;h4 class="hk-h3"&gt;Choose a first step together&lt;/h4&gt;&lt;p class="hk-copy"&gt;We’ll look at your existing tools, timeline, and budget.&lt;/p&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;h4 class="hk-h3"&gt;Try it with your team&lt;/h4&gt;&lt;p class="hk-copy"&gt;We’ll walk through the change using a real task.&lt;/p&gt;&lt;/li&gt;
+&lt;/ol&gt;</code></pre></details>
+<h3 class="hk-h3" id="forms">Forms</h3><p class="hk-copy">Labels sit above the field and stay visible. Write “(required)” in words. The error and success messages are proposed additions.</p>
+<div class="demo ">
+<div class="hk-field">
+  <label for="f-name">Your name and organization (required)</label>
+  <input id="f-name" autocomplete="name" required>
+</div>
+<div class="hk-field">
+  <label for="f-need">How can we help? (required)</label>
+  <textarea id="f-need" rows="4" required aria-invalid="true" aria-describedby="f-need-error"></textarea>
+  <p class="hk-message hk-message--error" id="f-need-error"><svg class="hk-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 7v6m0 4v.1"/></svg> Tell us a little about what you need.</p>
+</div>
+<div class="hk-field"><p class="hk-message hk-message--success"><svg class="hk-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 13 5 5L20 6"/></svg> Message copied.</p></div>
+</div>
+<details class="src"><summary>Show markup</summary><pre tabindex="0"><code>&lt;div class="hk-field"&gt;
+  &lt;label for="f-name"&gt;Your name and organization (required)&lt;/label&gt;
+  &lt;input id="f-name" autocomplete="name" required&gt;
+&lt;/div&gt;
+&lt;div class="hk-field"&gt;
+  &lt;label for="f-need"&gt;How can we help? (required)&lt;/label&gt;
+  &lt;textarea id="f-need" rows="4" required aria-invalid="true" aria-describedby="f-need-error"&gt;&lt;/textarea&gt;
+  &lt;p class="hk-message hk-message--error" id="f-need-error"&gt;&lt;svg class="hk-icon" viewBox="0 0 24 24" aria-hidden="true"&gt;&lt;circle cx="12" cy="12" r="10"/&gt;&lt;path d="M12 7v6m0 4v.1"/&gt;&lt;/svg&gt; Tell us a little about what you need.&lt;/p&gt;
+&lt;/div&gt;
+&lt;div class="hk-field"&gt;&lt;p class="hk-message hk-message--success"&gt;&lt;svg class="hk-icon" viewBox="0 0 24 24" aria-hidden="true"&gt;&lt;path d="m4 13 5 5L20 6"/&gt;&lt;/svg&gt; Message copied.&lt;/p&gt;&lt;/div&gt;</code></pre></details>
+<h3 class="hk-h3" id="footer">Footer</h3><p class="hk-copy">Dark in both themes. If a channel isn’t ready, say so in words and don’t link it.</p>
+<div class="demo ">
+<div class="hk-footer">
+  <div class="hk-wrap hk-footer__inner">
+    <a href="#footer" aria-label="HyperKitten home"><span class="hk-logo"></span></a>
+    <section aria-label="Connect With Us">
+      <h4 class="hk-h3">Connect With Us</h4>
+      <ul>
+        <li><a href="#footer"><svg class="hk-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg> Email</a></li>
+        <li><span><svg class="hk-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 22v-9h3l.6-4H14V7q0-2 2-2h2V2h-3q-5 0-5 5v2H7v4h3v9Z"/></svg> Facebook</span><small>Coming soon</small></li>
+        <li><span><svg class="hk-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="6"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.5" cy="6.5" r=".6"/></svg> Instagram</span><small>Coming soon</small></li>
+      </ul>
+    </section>
+  </div>
+</div>
+</div>
+<details class="src"><summary>Show markup</summary><pre tabindex="0"><code>&lt;div class="hk-footer"&gt;
+  &lt;div class="hk-wrap hk-footer__inner"&gt;
+    &lt;a href="#footer" aria-label="HyperKitten home"&gt;&lt;span class="hk-logo"&gt;&lt;/span&gt;&lt;/a&gt;
+    &lt;section aria-label="Connect With Us"&gt;
+      &lt;h4 class="hk-h3"&gt;Connect With Us&lt;/h4&gt;
+      &lt;ul&gt;
+        &lt;li&gt;&lt;a href="#footer"&gt;&lt;svg class="hk-icon" viewBox="0 0 24 24" aria-hidden="true"&gt;&lt;rect x="2" y="4" width="20" height="16" rx="3"/&gt;&lt;path d="m3 6 9 7 9-7"/&gt;&lt;/svg&gt; Email&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;span&gt;&lt;svg class="hk-icon" viewBox="0 0 24 24" aria-hidden="true"&gt;&lt;path d="M14 22v-9h3l.6-4H14V7q0-2 2-2h2V2h-3q-5 0-5 5v2H7v4h3v9Z"/&gt;&lt;/svg&gt; Facebook&lt;/span&gt;&lt;small&gt;Coming soon&lt;/small&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;span&gt;&lt;svg class="hk-icon" viewBox="0 0 24 24" aria-hidden="true"&gt;&lt;rect x="2" y="2" width="20" height="20" rx="6"/&gt;&lt;circle cx="12" cy="12" r="4.5"/&gt;&lt;circle cx="17.5" cy="6.5" r=".6"/&gt;&lt;/svg&gt; Instagram&lt;/span&gt;&lt;small&gt;Coming soon&lt;/small&gt;&lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/section&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre></details>
+<h3 class="hk-h3" id="console">Console</h3><p class="hk-copy">The signature piece, shown at the top of this guide. Use it once per page or piece. On the website, give people something to play with or watch. All its parts scale with its width, up to 564px. The buttons here are for show. The working Tech Rescue game stays in the site’s own files.</p>
+<details class="src"><summary>Show markup</summary><pre tabindex="0"><code>&lt;div class="hk-unit"&gt;
+  &lt;div class="hk-console" role="group" aria-label="Example console"&gt;
+    &lt;i class="hk-screw"&gt;&lt;/i&gt;&lt;i class="hk-screw"&gt;&lt;/i&gt;&lt;i class="hk-screw"&gt;&lt;/i&gt;&lt;i class="hk-screw"&gt;&lt;/i&gt;
+    &lt;div class="hk-display"&gt;
+      &lt;div class="hk-readout"&gt;&lt;span&gt;HK–01&lt;/span&gt;&lt;span&gt;Ready&lt;/span&gt;&lt;/div&gt;
+      &lt;div class="hk-scene"&gt;&lt;img src="assets/kitten-resting.png" width="46" height="35" alt="Black pixel kitten resting in a meadow"&gt;&lt;/div&gt;
+      &lt;div class="hk-readout hk-readout--accent"&gt;&lt;span&gt;Kitten on standby&lt;/span&gt;&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class="hk-deck"&gt;
+      &lt;button class="hk-key" type="button" aria-label="Move left"&gt;&lt;svg viewBox="0 0 24 24" aria-hidden="true"&gt;&lt;path d="M17 4v16L5 12z"/&gt;&lt;/svg&gt;&lt;/button&gt;
+      &lt;button class="hk-key" type="button" aria-label="Move right"&gt;&lt;svg viewBox="0 0 24 24" aria-hidden="true"&gt;&lt;path d="M7 4v16l12-8z"/&gt;&lt;/svg&gt;&lt;/button&gt;
+      &lt;div class="hk-speaker"&gt;&lt;/div&gt;
+      &lt;button class="hk-key hk-key--main" type="button" aria-label="Jump"&gt;&lt;svg viewBox="0 0 24 24" aria-hidden="true"&gt;&lt;path d="M12 3 22 14h-6v7H8v-7H2z"/&gt;&lt;/svg&gt;&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre></details>
+</section>
+
+<section id="patterns"><h2 class="hk-h2">Patterns</h2>
+<h3 class="hk-h3">Page opening</h3><p class="hk-copy">A title ending in an orange period, a lead of one or two sentences, any detail, then one main button.</p>
+<div class="demo ">
+<h4 class="hk-h1">How it Works<em class="hk-stop">.</em></h4>
+<p class="hk-lead" style="margin:var(--space-10) 0 var(--space-8)">Start with a task your team finds difficult. We’ll help you figure out what would make it easier.</p>
+<a class="hk-button" href="#patterns">Get in touch <svg class="hk-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20 20 4M5 4h15v15"/></svg></a>
+</div>
+<details class="src"><summary>Show markup</summary><pre tabindex="0"><code>&lt;h4 class="hk-h1"&gt;How it Works&lt;em class="hk-stop"&gt;.&lt;/em&gt;&lt;/h4&gt;
+&lt;p class="hk-lead" style="margin:var(--space-10) 0 var(--space-8)"&gt;Start with a task your team finds difficult. We’ll help you figure out what would make it easier.&lt;/p&gt;
+&lt;a class="hk-button" href="#patterns"&gt;Get in touch &lt;svg class="hk-icon" viewBox="0 0 24 24" aria-hidden="true"&gt;&lt;path d="M4 20 20 4M5 4h15v15"/&gt;&lt;/svg&gt;&lt;/a&gt;</code></pre></details>
+<h3 class="hk-h3">Nothing here yet</h3><p class="hk-copy">Say what’s missing, then give people something useful to do.</p>
+<div class="demo ">
+<p class="hk-lead">There are no documents available for download yet.</p>
+<p class="hk-copy" style="margin:var(--space-3) 0 var(--space-8)">Looking for a specific document? Include its name and the year you need in your request.</p>
+<a class="hk-button" href="#patterns">Contact us <svg class="hk-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20 20 4M5 4h15v15"/></svg></a>
+</div>
+<details class="src"><summary>Show markup</summary><pre tabindex="0"><code>&lt;p class="hk-lead"&gt;There are no documents available for download yet.&lt;/p&gt;
+&lt;p class="hk-copy" style="margin:var(--space-3) 0 var(--space-8)"&gt;Looking for a specific document? Include its name and the year you need in your request.&lt;/p&gt;
+&lt;a class="hk-button" href="#patterns"&gt;Contact us &lt;svg class="hk-icon" viewBox="0 0 24 24" aria-hidden="true"&gt;&lt;path d="M4 20 20 4M5 4h15v15"/&gt;&lt;/svg&gt;&lt;/a&gt;</code></pre></details>
+<h3 class="hk-h3">Small screens</h3>
+<ul class="rules"><li>At 900px and below, the navigation folds into the Menu button.</li><li>At 767px and below, the site moves to one column, with words before pictures.</li><li>Cards here wrap when they run out of room, so they also work in narrow columns.</li></ul>
+<h3 class="hk-h3">Do and don’t</h3>
+<div class="scroll" tabindex="0" role="region" aria-label="Do and don’t"><table><caption>Do and don’t</caption><thead><tr><th scope="col">Do</th><th scope="col">Don’t</th></tr></thead><tbody><tr><th scope="row">Use one main button per section</th><td>Line up several dark buttons</td></tr><tr><th scope="row">Divide sections with a thin line and generous space</th><td>Put every section in its own box</td></tr><tr><th scope="row">Use pixel lettering for a number or a category</th><td>Set sentences in pixel lettering</td></tr><tr><th scope="row">Keep backgrounds plain paper or graphite</th><td>Add color gradients behind content</td></tr><tr><th scope="row">Use names and numbers you can back up</th><td>Invent statistics or quotes</td></tr></tbody></table></div>
+</section>
+
+<section id="marketing"><h2 class="hk-h2">Marketing</h2>
+<p class="hk-copy">Flyers, posts, slides and emails use the same colors, typefaces and voice as the website. They get less time to make their point, so they say less and say it bigger.</p>
+<h3 class="hk-h3">One of each</h3>
+<ul class="rules"><li><b>One message.</b> A headline of eight words or fewer that names a real problem or offer.</li><li><b>One picture.</b> The kitten, the console or a real client project.</li><li><b>One orange moment.</b> Usually the punctuation at the end of the headline. The logo and console don’t count.</li><li><b>One next step.</b> A web address, an email or a QR code.</li></ul>
+<h3 class="hk-h3">What changes away from the website</h3>
+<div class="scroll" tabindex="0" role="region" aria-label="Website and marketing differences"><table><caption>Website and marketing differences</caption><thead><tr><th scope="col">Element</th><th scope="col">Website</th><th scope="col">Marketing</th></tr></thead><tbody><tr><th scope="row">Call to action</th><td>A raised button</td><td>Plain words and a web address. Email is the exception, because its button works</td></tr><tr><th scope="row">Cards</th><td>Raised, because they’re links</td><td>Flat, divided by thin lines</td></tr><tr><th scope="row">Kitten and meadow</th><td>Small and occasional</td><td>Large, often across the full width</td></tr><tr><th scope="row">Theme</th><td>Visitor’s choice</td><td>Paper by default. Graphite for a change of pace</td></tr></tbody></table></div>
+<h3 class="hk-h3">Templates</h3><p class="hk-copy">Open one, make a copy and edit the words. Replace anything in [brackets] before you share it.</p>
+<div class="templates"><a class="template" href="templates/flyer.html"><span class="thumb" style="height:373px"><iframe src="templates/flyer.html" title="Flyer preview" width="816" height="1056" style="transform:scale(0.35294)" loading="lazy" tabindex="-1" aria-hidden="true" sandbox="allow-same-origin" scrolling="no"></iframe></span><b>Flyer</b><span class="note">Letter size, with space for a QR code.</span></a><a class="template" href="templates/social-post.html"><span class="thumb" style="height:288px"><iframe src="templates/social-post.html" title="Social post preview" width="1080" height="1080" style="transform:scale(0.26667)" loading="lazy" tabindex="-1" aria-hidden="true" sandbox="allow-same-origin" scrolling="no"></iframe></span><b>Social post</b><span class="note">Square, with one question and one kitten.</span></a><a class="template" href="templates/slides.html"><span class="thumb" style="height:162px"><iframe src="templates/slides.html" title="Slides preview" width="1920" height="1080" style="transform:scale(0.15)" loading="lazy" tabindex="-1" aria-hidden="true" sandbox="allow-same-origin" scrolling="no"></iframe></span><b>Slides</b><span class="note">Five slides: title, services, steps, example project and closing.</span></a><a class="template" href="templates/email.html"><span class="thumb" style="height:405px"><iframe src="templates/email.html" title="Email newsletter preview" width="640" height="900" style="transform:scale(0.45)" loading="lazy" tabindex="-1" aria-hidden="true" sandbox="allow-same-origin" scrolling="no"></iframe></span><b>Email newsletter</b><span class="note">One message, one button and three short sections.</span></a></div>
+<h3 class="hk-h3">Sizes</h3>
+<div class="scroll" tabindex="0" role="region" aria-label="Starting sizes by format"><table><caption>Starting sizes by format</caption><thead><tr><th scope="col">Format</th><th scope="col">Canvas</th><th scope="col">Headline</th><th scope="col">Smallest body text</th><th scope="col">Margin</th></tr></thead><tbody><tr><th scope="row">Flyer</th><td>8.5 × 11 in</td><td>104px</td><td>16px (12pt)</td><td>0.6 in</td></tr><tr><th scope="row">Social post</th><td>1080 × 1080px</td><td>176px</td><td>42px</td><td>96px</td></tr><tr><th scope="row">Slides</th><td>1920 × 1080px</td><td>100 to 132px</td><td>32px</td><td>120px</td></tr><tr><th scope="row">Email</th><td>600px wide</td><td>56px</td><td>16px</td><td>40px</td></tr></tbody></table></div>
+<h3 class="hk-h3">Logo files</h3>
+<div class="scroll" tabindex="0" role="region" aria-label="Which logo file to use"><table><caption>Which logo file to use</caption><thead><tr><th scope="col">File</th><th scope="col">Use</th><th scope="col">Largest crisp print size</th></tr></thead><tbody><tr><th scope="row">wordmark-light.svg, wordmark-dark.svg</th><td>Print and anything large</td><td>Any size</td></tr><tr><th scope="row">wordmark-light.png, wordmark-dark.png</th><td>Web pages and email</td><td>3.3 in wide</td></tr><tr><th scope="row">badge.jpg</th><td>Stickers, About pages, profile pictures</td><td>2.9 in across, cropped to its circle</td></tr><tr><th scope="row">kitten.svg</th><td>Tiny spaces</td><td>Any size</td></tr></tbody></table></div>
+<h3 class="hk-h3">Kitten poses</h3><p class="hk-copy">Enlarge her by whole numbers, such as 4 or 5 times, so every pixel stays square. Stand her on the grass or show her mid-leap over it.</p>
+<div class="poses mk-scene" style="--px:3"><img src="assets/kitten-resting.png" width="138" height="105" alt="Kitten resting"><img src="assets/kitten-crouching.png" width="132" height="120" alt="Kitten crouching"><img src="assets/kitten-leap.png" width="147" height="105" alt="Kitten leap"><img src="assets/kitten-pounce.png" width="168" height="162" alt="Kitten pounce"></div>
+<h3 class="hk-h3">Printing</h3><p class="hk-copy">These ink mixes are estimates to give a printer a starting point. Bright orange often prints duller than it looks on screen, so ask for a proof.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Estimated print colors"><table><caption>Estimated print colors</caption><thead><tr><th scope="col">Color</th><th scope="col">Screen</th><th scope="col">Cyan / magenta / yellow / black</th></tr></thead><tbody><tr><th scope="row">Ink</th><td><code>#28221e</code></td><td>0 / 15 / 25 / 84</td></tr><tr><th scope="row">Paper</th><td><code>#f8f4eb</code></td><td>0 / 2 / 5 / 3</td></tr><tr><th scope="row">Orange</th><td><code>#fa6128</code></td><td>0 / 72 / 88 / 0</td></tr><tr><th scope="row">Rust</th><td><code>#98401c</code></td><td>0 / 70 / 85 / 40</td></tr></tbody></table></div>
+<ul class="rules"><li>The flyer’s color runs to the edge of the page. An office printer will leave a white border.</li><li>The flyer has no bleed. If a print shop is trimming it, ask them how much extra color they need around the edge.</li><li>On cheap or thin paper, a white background saves ink and still looks right.</li></ul>
+</section>
+
+<section id="accessibility"><h2 class="hk-h2">Accessibility</h2>
+<p class="hk-copy">These ratios were calculated from the color values. Text needs at least 4.5:1. Large text, icons and field borders need 3:1.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Measured contrast"><table><caption>Measured contrast</caption><thead><tr><th scope="col">Pairing</th><th scope="col">Light</th><th scope="col">Dark</th></tr></thead><tbody><tr><th scope="row">Ink on paper</th><td>14.3:1<br>Any text</td><td>15.6:1<br>Any text</td></tr><tr><th scope="row">Secondary on paper</th><td>8.1:1<br>Any text</td><td>10.8:1<br>Any text</td></tr><tr><th scope="row">Rust on surface</th><td>6.5:1<br>Any text</td><td>7.5:1<br>Any text</td></tr><tr><th scope="row">Rust on tint</th><td>5.7:1<br>Any text</td><td>6.3:1<br>Any text</td></tr><tr><th scope="row">Orange on paper</th><td>2.8:1<br>Decoration only</td><td>7.1:1<br>Any text</td></tr><tr><th scope="row">Main button text</th><td>13.4:1<br>Any text</td><td>7.7:1<br>Any text</td></tr><tr><th scope="row">Main button text, hover</th><td>5.1:1<br>Any text</td><td>10.3:1<br>Any text</td></tr><tr><th scope="row">Footer accent on footer</th><td>7.4:1<br>Any text</td><td>8.9:1<br>Any text</td></tr><tr><th scope="row">Field border on paper</th><td>3.2:1<br>Large text and icons only</td><td>4.2:1<br>Large text and icons only</td></tr><tr><th scope="row">Focus ring on paper</th><td>5.9:1<br>Any text</td><td>10.0:1<br>Any text</td></tr><tr><th scope="row">Error on paper (proposed)</th><td>6.7:1<br>Any text</td><td>10.2:1<br>Any text</td></tr><tr><th scope="row">Success on paper (proposed)</th><td>5.9:1<br>Any text</td><td>11.1:1<br>Any text</td></tr></tbody></table></div>
+<ul class="rules"><li>Keep the 3px focus ring on everything clickable. It’s blue on paper and peach on graphite.</li><li>Make tap targets at least 44px tall.</li><li>Don’t rely on color alone. Add a word, an icon or an underline.</li><li>Card borders are deliberately faint, so a card must make sense without them.</li></ul>
+</section>
+
+<section id="using"><h2 class="hk-h2">Using the system</h2>
+<p class="hk-copy">Keep the folder together, then add these three lines to the top of a page. Load the script as shown so the right theme appears immediately.</p>
+<pre class="demo" tabindex="0"><code>&lt;script src="components.js"&gt;&lt;/script&gt;
+&lt;link rel="stylesheet" href="tokens.css"&gt;
+&lt;link rel="stylesheet" href="components.css"&gt;</code></pre>
+<p class="hk-copy" style="margin-top:var(--space-6)">For print, social and slides, add <code>marketing.css</code> after the other two stylesheets, or start from a template. For the written rules, or to brief an AI tool, use <a href="DESIGN.md">DESIGN.md</a>. The typefaces are free to use under the SIL Open Font License, and the license files are in the fonts folder.</p>
+<h3 class="hk-h3">What’s different from the site</h3>
+<ul class="rules"><li>Light-theme form fields have the inset shadow the site intended. A typo currently stops it from showing.</li><li>Colors and shadows that were written into individual styles now have names.</li><li>The wordmark comes as separate light and dark files, so pages no longer need a color filter. The scalable versions are a close tracing of the original.</li><li>Class names start with <code>hk-</code> to avoid clashing with other code. The site’s pages don’t use them yet.</li><li>Error and success styles are new proposals, and so are the logo’s minimum size and clear space, and all the marketing rules.</li></ul>
+</section>
+</article></div></main></div>
+</body></html>

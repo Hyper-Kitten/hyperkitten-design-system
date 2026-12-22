@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HyperKitten social post template</title><link rel="icon" href="../assets/kitten.svg">
+<link rel="stylesheet" href="../tokens.css"><link rel="stylesheet" href="../components.css"><link rel="stylesheet" href="../marketing.css">
+<style>
+/* 1080 × 1080. Text stays 96px from the edges. Set data-theme="dark" on .post for the graphite version
+   and switch the logo to wordmark-dark.svg. */
+@page{size:1080px 1080px;margin:0}
+.post{display:flex;flex-direction:column;width:1080px;height:1080px;overflow:hidden;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+.words{flex:1;display:flex;flex-direction:column;justify-content:space-between;padding:var(--mk-social-margin) var(--mk-social-margin) 44px}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:32px}
+.bar .mk-logo{width:330px}
+.bar .mk-label{font-size:var(--mk-social-label)}
+.words .mk-headline{font-size:var(--mk-social-headline)}
+.words .mk-text{margin-top:24px;font-size:var(--mk-social-body);line-height:1.3}
+.mk-scene{flex:0 0 372px}
+</style></head>
+<body>
+<main class="post" data-theme="light">
+<div class="words">
+<div class="bar"><img class="mk-logo" src="../assets/wordmark-light.svg" width="1000" height="236" alt="HyperKitten"><p class="mk-label"><span class="mk-fill">[Your web address]</span></p></div>
+<div><h1 class="mk-headline">Broken<br>signup form<em class="hk-stop">?</em></h1>
+<p class="mk-text">Bring it to us. We’ll work through it with you.</p></div>
+</div>
+<div class="mk-scene"><img class="mk-kitten" style="--w:49;left:440px;bottom:60px" src="../assets/kitten-leap.png" width="49" height="35" alt="Black pixel kitten leaping through a meadow"></div>
+</main>
+</body></html>

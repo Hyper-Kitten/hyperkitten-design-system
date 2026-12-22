@@ -1,0 +1,9 @@
+{
+  "schemaVersion": "od-design-system-project/v1",
+  "id": "hyperkitten-design-system",
+  "name": "HyperKitten",
+  "category": "Themed & Unique",
+  "description": "Warm paper, pixel lettering and pressable hardware for the website and marketing of a small nonprofit that helps other nonprofits with tech.",
+  "source": { "type": "bundled", "origin": "Derived from the HyperKitten website prototype (site.css, panel.css, game.css, index.html)" },
+  "files": { "design": "DESIGN.md", "tokens": "tokens.css" }
+}
