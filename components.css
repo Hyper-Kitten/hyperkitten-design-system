@@ -1,4 +1,4 @@
-/* HyperKitten components. Load tokens.css first.
+/* Hyper Kitten components. Load tokens.css first.
  * Every class starts with hk-. The is-hover, is-pressed and is-focus classes only exist to show states in the guide. */
 
 /* ── Base ── */
@@ -25,7 +25,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .hk-pixel{font:500 var(--type-pixel)/1.3 var(--font-pixel);letter-spacing:.04em;text-transform:uppercase;color:var(--rust)}
 
 /* ── Logo ── */
-.hk-logo{display:block;width:clamp(176px,18vw,240px);max-width:100%;aspect-ratio:1000/236;background:var(--wordmark) center/contain no-repeat;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+.hk-logo{display:block;width:clamp(176px,18vw,240px);max-width:100%;aspect-ratio:1048/236;background:var(--wordmark) center/contain no-repeat;print-color-adjust:exact;-webkit-print-color-adjust:exact}
 .hk-badge{display:block;width:100%;max-width:340px;height:auto;clip-path:circle(42.95% at center)}
 
 /* ── Buttons and links ── */

@@ -1,13 +1,13 @@
-# HyperKitten Design System
+# Hyper Kitten Design System
 
 > Category: Themed & Unique
 > Warm paper, pixel lettering and pressable hardware for a small nonprofit that helps other nonprofits with websites and tech.
 
-Use these rules for the HyperKitten website and for marketing pieces. They grew out of the finished website. Open `index.html` to see everything live. `tokens.css` holds every value, `components.css` holds the web components, and `marketing.css` with `templates/` covers print, social, slides and email. If this document and `tokens.css` disagree on a value, `tokens.css` wins.
+Use these rules for the Hyper Kitten website and for marketing pieces. They grew out of the finished website. Open `index.html` to see everything live. `tokens.css` holds every value, `components.css` holds the web components, and `marketing.css` with `templates/` covers print, social, slides and email. If this document and `tokens.css` disagree on a value, `tokens.css` wins.
 
 ## 1. Brand and audience
 
-HyperKitten is a small nonprofit helping other nonprofits build better websites and solve everyday tech problems. Readers are nonprofit staff and volunteers, and many aren't technical.
+Hyper Kitten is a small nonprofit helping other nonprofits build better websites and solve everyday tech problems. Readers are nonprofit staff and volunteers, and many aren't technical.
 
 The look takes after Teenage Engineering hardware: solid cases, lit edges, pixel readouts and orange accents. It should feel like a friendly, well-made gadget.
 
@@ -27,7 +27,7 @@ The look takes after Teenage Engineering hardware: solid cases, lit edges, pixel
 - `.hk-logo` picks the right wordmark for the theme.
 - Proposed: keep the wordmark at least 144px wide, with clear space equal to the height of its heart.
 - Don't recolor, stretch, outline or retype the logo.
-- Write the name as "HyperKitten".
+- Write the name as "Hyper Kitten", two words. The registered business is Hyper Kitten, Inc.
 
 ## 3. Color
 
@@ -228,9 +228,9 @@ Keep the folder together. In the page's `<head>`:
 
 Load the script without `defer` so the right theme appears immediately. To theme one part of a page, add `data-theme="light"` or `data-theme="dark"` to it.
 
-`tokens.css` also maps HyperKitten's values to Open Design's standard names, such as `--bg`, `--fg` and `--accent`. In new HyperKitten work, use the HyperKitten names.
+`tokens.css` also maps Hyper Kitten's values to Open Design's standard names, such as `--bg`, `--fg` and `--accent`. In new Hyper Kitten work, use the Hyper Kitten names.
 
-All four typefaces use the SIL Open Font License. The license files are in `fonts/`. The example project screenshot was supplied by HyperKitten from its own client work.
+All four typefaces use the SIL Open Font License. The license files are in `fonts/`. The example project screenshot was supplied by Hyper Kitten from its own client work.
 
 ### Differences from the site
 

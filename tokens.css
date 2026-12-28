@@ -1,5 +1,5 @@
-/* HyperKitten design tokens
- * Source: the finished HyperKitten site (site.css, panel.css, game.css).
+/* Hyper Kitten design tokens
+ * Source: the finished Hyper Kitten site (site.css, panel.css, game.css).
  * Set data-theme="light" or data-theme="dark" on <html>, or on any element to theme just that part.
  * Always use var(--name). If a value is missing, add it here instead of writing it into a component. */
 
@@ -194,7 +194,7 @@
 @media(prefers-reduced-motion:reduce){:root{--speed:0s;--press:0px;--rise:0px}}
 
 /* ── Open Design shared names ──────────────────────────────
- * Aliases so tools that expect Open Design's standard token names pick up HyperKitten values. */
+ * Aliases so tools that expect Open Design's standard token names pick up Hyper Kitten values. */
 :root,[data-theme]{
   --bg:var(--paper);--surface-warm:var(--tint);
   --fg:var(--ink);--fg-2:var(--secondary);--muted:var(--secondary);--meta:var(--rust);

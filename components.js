@@ -1,4 +1,4 @@
-/* HyperKitten behavior: theme switch, dropdown and small-screen menu.
+/* Hyper Kitten behavior: theme switch, dropdown and small-screen menu.
  * Load in <head> without defer, so the theme is set before the page appears. */
 (()=>{
   const root=document.documentElement,key='hyperkitten-theme',system=matchMedia('(prefers-color-scheme: dark)')
